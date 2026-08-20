@@ -6,13 +6,15 @@
 
 % BIBLIOGRAPHY: Generate a clean bibliography via https://www.doi2bib.org/
 %    check individual entries as you add them: don't shotgun them in
+% citations keys look like "Frost2016" etc. ; so adding a descriptive noun
+% afterwards can be useful if you are citing a group / author a lot, e.g. "Frost2017PolaronPRB"
 
 % --- Typography & Fonts ---
 %  Of course, the journal will override this, but this is for us and the ArXiv
 \usepackage[T1]{fontenc}
 \usepackage{newpxtext}                     % Palatino body text
 \usepackage[eulergreek,rmdefault]{eulervm} % Euler math font, clean and upright
-%\usepackage{newpxmath}                     % Palatino alternative to Euler, has slanted letters
+%\usepackage{newpxmath}                     % Palatino math font alternative to Euler, has slanted letters
 
 % --- Maths & Physics ---
 \usepackage{mathtools}
@@ -43,6 +45,9 @@
 \usepackage{xcolor,soul}                   % Text highlighting
 
 % --- Notes to self... --- 
+%  use these for writing comments to one-another in preference to Overleaf
+% built-in, or writing on Zulip. That way the discussions persists in the git
+% history of the Paper writing. 
 \newcommand{\nb}[1]{\textcolor{purple}{#1}}
 \newcommand{\jarv}[1]{\textcolor{green}{#1}}
 
@@ -50,8 +55,9 @@
 \begin{document}
 
 \title{\textsc{Frost}: Amazing science, done beautifully} 
-\date{\today} 
+\date{\today} % very useful for keeping track of hard-copy drafts
 
+% me as an example, with the official addresses they want us to use
 \author{Jarvist Moore Frost}
 \affiliation{Department of Chemistry, Imperial College London, Exhibition Road, London SW7 2AZ, UK}
 \affiliation{Department of Physics, Imperial College London, Exhibition Road, London SW7 2AZ, UK}
@@ -60,7 +66,7 @@
 \keywords{path-integral, Monte Carlo}
 
 \begin{abstract}
-% It can be useful to have bullet points here of the intended structure
+% It can be useful to have bullet points here of the intended Paper structure
 \end{abstract}
 
 \maketitle
@@ -70,6 +76,7 @@
 % Insert amazing science here... 
 
 % QM examples of formatting using the macros...
+Density matrix, and a \texttt{\textbackslash matrixel} matrix element. 
 \begin{equation}
     \rho(\mathbf{R}, \mathbf{R}'; \beta) = \matrixel{\mathbf{R}}{e^{-\beta\hat{H}}}{\mathbf{R}'}
 \end{equation}
@@ -93,9 +100,11 @@ The expectation value macro \texttt{\textbackslash expect*} scales over, e.g. th
 \begin{acknowledgements}
 % thank PEOPLE first, then funding
 
+% I.C. is supported by EPSRC (EP/Y020790/1). % NIA up-conversion grant
 J.M.F.
 is supported by a Royal Society University Research Fellowship
 (URF-R1-191292).
+% Tom / Emily / Tim / Ingvars / Elena / Abigail 'is supported by a Royal Society studentship attached to the above grant'
 
 Julia codes which implement the permutation-family based PIMC method are available on GitHub\cite{Halcyon.jl}.
 
