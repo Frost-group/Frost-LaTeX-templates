@@ -1,0 +1,107 @@
+% =========================================================================
+% FROST GROUP TEMPLATE: REVTeX 4-2 WITH ZAPF TYPOGRAPHY
+% =========================================================================
+\documentclass[aps,physrev,reprint,superscriptaddress,nofootinbib,amsmath,amssymb,a4paper]{revtex4-2}
+% For peer review draft: swap 'reprint' -> 'preprint' and add 'linenumbers'
+
+% BIBLIOGRAPHY: Generate a clean bibliography via https://www.doi2bib.org/
+%    check individual entries as you add them: don't shotgun them in
+
+% --- Typography & Fonts ---
+%  Of course, the journal will override this, but this is for us and the ArXiv
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}                     % Palatino body text
+\usepackage[eulergreek,rmdefault]{eulervm} % Euler math font, clean and upright
+%\usepackage{newpxmath}                     % Palatino alternative to Euler, has slanted letters
+
+% --- Maths & Physics ---
+\usepackage{mathtools}
+%basic bra/kets with the above directly, avoiding the deprecated physics package
+\DeclarePairedDelimiter\bra{\langle}{\rvert}
+\DeclarePairedDelimiter\ket{\lvert}{\rangle}
+\DeclarePairedDelimiterX\braket[2]{\langle}{\rangle}{#1 \delimsize\vert #2}
+\DeclarePairedDelimiterX\matrixel[3]{\langle}{\rangle}{#1 \delimsize\vert #2 \delimsize\vert #3}
+\DeclarePairedDelimiterX\comm[2]{[}{]}{#1, #2}
+\DeclarePairedDelimiterX\acomm[2]{\{}{\}}{#1, #2}
+\DeclarePairedDelimiter\expect{\langle}{\rangle}
+
+\usepackage{bm}                            % Bold math variables
+\usepackage{siunitx}                       % Modern usage: \qty{\sim 200}{\kelvin}
+\usepackage{derivative}
+\usepackage{mleftright}
+% Enforce correct spacing for \left and \right globally
+\mleftright
+
+% --- Graphics & Formatting ---
+%  \usepackage{subfig} % try not to use this! breaks RevTex often
+%  DO NOT use caption / subcaption: RevTex hates it 
+\usepackage{graphicx}
+\usepackage{dcolumn}                       % Align table columns on decimal point
+\newcolumntype{d}[1]{D{.}{\cdot}{#1}}
+\usepackage{tikz}
+\usetikzlibrary{decorations.markings}
+\usepackage{xcolor,soul}                   % Text highlighting
+
+% --- Notes to self... --- 
+\newcommand{\nb}[1]{\textcolor{purple}{#1}}
+\newcommand{\jarv}[1]{\textcolor{green}{#1}}
+
+
+\begin{document}
+
+\title{\textsc{Frost}: Amazing science, done beautifully} 
+\date{\today} 
+
+\author{Jarvist Moore Frost}
+\affiliation{Department of Chemistry, Imperial College London, Exhibition Road, London SW7 2AZ, UK}
+\affiliation{Department of Physics, Imperial College London, Exhibition Road, London SW7 2AZ, UK}
+\email{jarvist.frost@imperial.ac.uk}
+
+\keywords{path-integral, Monte Carlo}
+
+\begin{abstract}
+% It can be useful to have bullet points here of the intended structure
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{introduction}
+
+% Insert amazing science here... 
+
+% QM examples of formatting using the macros...
+\begin{equation}
+    \rho(\mathbf{R}, \mathbf{R}'; \beta) = \matrixel{\mathbf{R}}{e^{-\beta\hat{H}}}{\mathbf{R}'}
+\end{equation}
+
+Inner product syntax, scaled to the integral using \texttt{\textbackslash braket*}:
+\begin{equation}
+    \braket*{\Psi_T}{\Phi_0} = \int d\mathbf{R} \, \Psi_T^*(\mathbf{R}) \Phi_0(\mathbf{R})
+\end{equation}
+
+Partial deriv and expect, with well placed subscripts, 
+\begin{equation}
+    C_V = \pdv{\expect{E}}{T}_{V,N} = k_B \beta^2 \pdv[\order=2]{\ln \mathcal{Z}}{\beta}_{V,N}
+\end{equation}
+
+
+The expectation value macro \texttt{\textbackslash expect*} scales over, e.g. the integral and trace:
+\begin{equation}
+    \mathcal{L} = \expect*{ \ln p_0(\mathbf{z}) - \int_0^1 \text{Tr}\mleft( \pdv{f_\theta}{z}_{t} \mright) dt }
+\end{equation}
+
+\begin{acknowledgements}
+% thank PEOPLE first, then funding
+
+J.M.F.
+is supported by a Royal Society University Research Fellowship
+(URF-R1-191292).
+
+Julia codes which implement the permutation-family based PIMC method are available on GitHub\cite{Halcyon.jl}.
+
+We gratefully acknowledge the use of the Imperial College Research Computing Service\cite{HPC}.
+%Additionally, via our membership of the UK's HEC Materials Chemistry Consortium (MCC), funded by EPSRC (EP/R029431 and EP/X035859), this work used the \textsc{ARCHER2} UK National Supercomputing Service (http://www.archer2.ac.uk).
+\end{acknowledgements}
+
+\end{document}
+
