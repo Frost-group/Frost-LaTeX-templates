@@ -1,13 +1,14 @@
-% =============== 20th August 2026 --- Version 0.0.1 ======================
+
+% =============== 26th August 2026 --- Version 0.0.2 ======================
 %         FROST GROUP TEMPLATE: REVTeX 4-2 WITH ZAPF TYPOGRAPHY
-% =========================================================================
+% ======== https://github.com/Frost-group/Frost-LaTeX-templates ===========
 \documentclass[aps,physrev,reprint,superscriptaddress,nofootinbib,amsmath,amssymb,a4paper]{revtex4-2}
 % For peer review draft: swap 'reprint' -> 'preprint' and add 'linenumbers'
 
 % BIBLIOGRAPHY: Generate a clean bibliography via https://www.doi2bib.org/
 %    check individual entries as you add them: don't shotgun them in
-% citations keys look like "Frost2016" etc. ; so adding a descriptive noun
-% afterwards can be useful if you are citing a group / author a lot, e.g. "Frost2017PolaronPRB"
+% Citation keys look like "Frost2016"; so adding a descriptive noun suffix
+% can be useful if you are citing a group / author a lot, e.g. "Frost2017PolaronPRB"
 
 % --- Typography & Fonts ---
 %  Of course, the journal will override this, but this is for us and the ArXiv
@@ -36,25 +37,32 @@
 
 % --- Graphics & Formatting ---
 %  \usepackage{subfig} % try not to use this! breaks RevTex often
-%  DO NOT use caption / subcaption: RevTex hates it 
+%  DO NOT use caption / subcaption: RevTex hates it
 \usepackage{graphicx}
 \usepackage{dcolumn}                       % Align table columns on decimal point
 \newcolumntype{d}[1]{D{.}{\cdot}{#1}}
 \usepackage{tikz}
 \usetikzlibrary{decorations.markings}
+\usetikzlibrary{arrows.meta}               % for Slater-diagram electron arrows
 \usepackage{xcolor,soul}                   % Text highlighting
 
-% --- Notes to self... --- 
+% --- Notes to co-authors... ---
 %  use these for writing comments to one-another in preference to Overleaf
 % built-in, or writing on Zulip. That way the discussions persists in the git
-% history of the Paper writing. 
-\newcommand{\nb}[1]{\textcolor{purple}{#1}}
-\newcommand{\jarv}[1]{\textcolor{green}{#1}}
-
+% history of the Paper. Pick a colour and add yourself!
+% Good colours for screen (not too bright) and B&W printing (distinct from black) include:
+%     red, purple, teal, olive, brown, darkgray, violet
+% The below suggestions are edited with xcolor markup to make a bit nicer
+\newcommand{\nb}[1]{\textcolor{red!50!black}{[NB: #1]}}
+\newcommand{\jarv}[1]{\textcolor{purple}{[Jarv: #1]}}
+%
+\newcommand{\authorA}[1]{\textcolor{teal}{[AuthorA: #1]}}
+\newcommand{\authorB}[1]{\textcolor{orange!80!black}{[AuthorB: #1]}}
+\newcommand{\authorC}[1]{\textcolor{green!40!black}{[AuthorC: #1]}}
 
 \begin{document}
 
-\title{\textsc{Frost}: Amazing science, done beautifully} 
+\title{\textsc{Frost}: Amazing science, done beautifully}
 \date{\today} % very useful for keeping track of hard-copy drafts
 
 % me as an example, with the official addresses they want us to use
@@ -73,10 +81,19 @@
 
 \section{Introduction}\label{introduction}
 
-% Insert amazing science here... 
+% Insert amazing science here...
+
+\jarv{I SSH'd in just to check my run,}
+\nb{To me  way hey, bring the node down!}
+\authorA{The state is `PD' and it hasn't begun,}
+\nb{Give me some time to bring the node down!}
+\authorB{The Gaussian checkpoint is fifty gigs wide,}
+\nb{To me  way hey, bring the node down!}
+\authorC{But link 9999 just panicked and died,}
+\nb{Give me some time to bring the cluster down.}
 
 % QM examples of formatting using the macros...
-Density matrix, and a \texttt{\textbackslash matrixel} matrix element. 
+Density matrix, and a \texttt{\textbackslash matrixel} matrix element.
 \begin{equation}
     \rho(\mathbf{R}, \mathbf{R}'; \beta) = \matrixel{\mathbf{R}}{e^{-\beta\hat{H}}}{\mathbf{R}'}
 \end{equation}
@@ -86,7 +103,7 @@ Inner product syntax, scaled to the integral using \texttt{\textbackslash braket
     \braket*{\Psi_T}{\Phi_0} = \int d\mathbf{R} \, \Psi_T^*(\mathbf{R}) \Phi_0(\mathbf{R})
 \end{equation}
 
-Partial deriv and expect, with well placed subscripts, 
+Partial deriv and expect, with well placed subscripts,
 \begin{equation}
     C_V = \pdv{\expect{E}}{T}_{V,N} = k_B \beta^2 \pdv[\order=2]{\ln \mathcal{Z}}{\beta}_{V,N}
 \end{equation}
@@ -113,4 +130,3 @@ We gratefully acknowledge the use of the Imperial College Research Computing Ser
 \end{acknowledgements}
 
 \end{document}
-
